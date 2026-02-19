@@ -24,10 +24,6 @@ function AddForm({ onAdd }) {
     setError("Du mangler antall");
     return;
     }
-    if (!Number.isInteger(qtyNumber) || qtyNumber < 1) {
-    setError("Antall må være et tall som er 1 eller mer");
-    return;
-    }
 
   setError("");
   onAdd(trimmedName, qtyNumber);
