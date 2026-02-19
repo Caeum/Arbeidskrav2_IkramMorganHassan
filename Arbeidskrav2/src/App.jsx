@@ -1,34 +1,67 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import ShoppingList from './components/ShoppingList'
+import AddForm from './components/AddForm'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const ListItems = [
+  {
+    id:1,
+    name: "melk",
+    quantity: 2,
+    bought: false },
+    {
+      id: 2,
+      name: "Egg",
+      quantity: 1,
+      bought: true
+    },
+  ]
+
+  const [items, setItems] = useState(ListItems)
+
+  function handleToggle(id) {
+    setItems( (prevItems) =>
+      prevItems.map((item) =>
+        item.id === id
+          ? { ...item, bought: !item.bought }
+          : item
+      )
+    )
+  }
+
+  function handleNumberChange(id, newQuantity) {
+    setItems((prevItems) =>
+      prevItems.map((item) =>
+        item.id === id
+          ? { ...item, quantity: newQuantity }
+          : item
+      )
+    )
+  }
+
+  function handleAdd(name, quantity) {
+    const newItem = {
+      id: Date.now(),
+      name,
+      quantity,
+      bought: false,
+    }
+    setItems((prevItems) => [newItem, ...prevItems])
+  }
+
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <main>
+      <header>
+    <h1>Handleliste</h1>
+    </header>
+
+    <section>
+    <AddForm onAdd={handleAdd} />
+      <ShoppingList items={items} onToggle={handleToggle} onQtyChange={handleNumberChange} />
+    </section>
+    </main>
   )
 }
 
